@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the single-page Signal Connect Africa experience in `src/routes/index.tsx`; this preserves the source Canva site's long-form editorial flow.
