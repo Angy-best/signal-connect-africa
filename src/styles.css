@@ -155,7 +155,12 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
 .contact-hero h2 { margin: 0; font-family: "DM Sans", sans-serif; font-size: clamp(3.6rem, 7vw, 8rem); line-height: .95; }
 .contact-hero p { max-width: 52rem; margin: 2rem auto 0; font-size: 1.15rem; }
 .contact-form { min-height: 50rem; padding: 3rem max(4vw, 1rem); background: var(--cobalt); }
-.contact-form iframe { display: block; width: 100%; max-width: 64rem; height: 48rem; margin: 0 auto; border: 0; background: var(--cobalt); }
+.contact-form form { width: 100%; max-width: 64rem; margin: 0 auto; padding: 3rem; background: var(--primary-foreground); color: var(--ink); }
+.contact-form label { display: grid; gap: .7rem; margin-bottom: 2rem; font-size: .85rem; font-weight: 700; }
+.contact-form input, .contact-form textarea { width: 100%; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: 0; padding: .8rem 0; background: transparent; color: var(--ink); font: inherit; outline: none; }
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--cobalt); }
+.contact-form button { display: inline-flex; align-items: center; gap: .7rem; border: 0; padding: 1rem 1.4rem; background: var(--cobalt); color: var(--primary-foreground); font: inherit; font-weight: 700; cursor: pointer; }
 .social-links { display: flex; gap: .8rem; margin-top: 1.5rem; }
 .follow .social-links a { display: grid; width: 3.25rem; height: 3.25rem; place-items: center; border: 1px solid color-mix(in oklab, var(--primary-foreground) 50%, transparent); transition: background .2s ease, color .2s ease; }
 .follow .social-links a:hover { background: var(--primary-foreground); color: var(--cobalt); }
@@ -241,8 +246,8 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
   .contact-hero > div { padding: 1.25rem; }
   .contact-hero h2 { font-size: clamp(2.8rem, 13.5vw, 4.2rem); overflow-wrap: anywhere; }
   .contact-hero p { font-size: .95rem; line-height: 1.55; }
-  .contact-form { min-height: 43rem; padding: 1rem 0; }
-  .contact-form iframe { height: 43rem; }
+  .contact-form { min-height: 0; padding: 1rem; }
+  .contact-form form { padding: 1.5rem 1.2rem; }
   .social-links { flex-wrap: wrap; }
 }
 

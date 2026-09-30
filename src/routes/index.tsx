@@ -165,7 +165,14 @@ function Index() {
 
       <section id="contact" className="contact-page">
         <div className="contact-hero"><img src={children} alt="Children in an African community" /><div><h2>We would love<br />to hear from you</h2><p>Got a question, idea, or partnership proposal, or just want to say hello? We’re all ears.</p></div></div>
-        <div className="contact-form"><iframe title="Contact Signal Connect Africa" src={connectUrl} loading="lazy" /></div>
+        <div className="contact-form">
+          <form action={connectUrl} method="get" target="_blank">
+            <label>Full Name of Individual or Business *<input name="name" required autoComplete="name" /></label>
+            <label>Email *<input name="email" type="email" required autoComplete="email" /></label>
+            <label>What would you like to discuss? *<textarea name="message" rows={6} required /></label>
+            <button type="submit">Send message <ArrowRight size={18} /></button>
+          </form>
+        </div>
       </section>
 
       <section className="follow">
