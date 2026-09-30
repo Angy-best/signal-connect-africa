@@ -3,9 +3,7 @@ import { ArrowDown, ArrowRight, Instagram, Linkedin, Mail, Menu, Music2, X } fro
 import { useState } from "react";
 
 import hero from "@/assets/signal/hero.jpg";
-import portrait from "@/assets/signal/portrait.jpg";
 import logo from "@/assets/signal/logo.png";
-import communityEvent from "@/assets/signal/community-event.jpg";
 import emconStage from "@/assets/signal/emcon-stage.jpg";
 import victoria from "@/assets/signal/victoria.jpg";
 import children from "@/assets/signal/children.jpg";
