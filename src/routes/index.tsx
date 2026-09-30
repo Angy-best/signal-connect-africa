@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Linkedin, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Instagram, Linkedin, Mail, Menu, Music2, X } from "lucide-react";
 import { useState } from "react";
 
 import hero from "@/assets/signal/hero.jpg";
-import portrait from "@/assets/signal/portrait.jpg";
 import logo from "@/assets/signal/logo.png";
-import communityEvent from "@/assets/signal/community-event.jpg";
 import emconStage from "@/assets/signal/emcon-stage.jpg";
 import victoria from "@/assets/signal/victoria.jpg";
 import children from "@/assets/signal/children.jpg";
@@ -42,7 +40,6 @@ function Brand({ light = false }: { light?: boolean }) {
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
 
   const closeMenu = () => setMenuOpen(false);
   return (
@@ -50,7 +47,7 @@ function Index() {
       <header className="site-header">
         <Brand light />
         <nav className={menuOpen ? "nav-open" : ""} aria-label="Primary navigation">
-          <a href="#about" onClick={closeMenu}>About</a><a href="#work" onClick={closeMenu}>Our work</a><a href="#impact" onClick={closeMenu}>Impact</a><a href="#faq" onClick={closeMenu}>FAQ</a>
+          <a href="#top" onClick={closeMenu}>Home</a><a href="#about" onClick={closeMenu}>About</a><a href="#faq" onClick={closeMenu}>FAQs</a><a href="#contact" onClick={closeMenu}>Contact</a>
           <a className="nav-cta" href={connectUrl}>Connect <ArrowRight size={16} /></a>
         </nav>
         <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X /> : <Menu />}</button>
@@ -72,20 +69,32 @@ function Index() {
         <p>Education</p><p>empowers</p><p>every life.</p>
       </section>
 
-      <section id="about" className="about section-pad">
-        <div className="section-kicker"><span>01</span> About us</div>
-        <div className="about-grid">
-          <div className="about-images"><img className="about-main" src={portrait} alt="Portrait of a young African man" /><img className="about-small" src={communityEvent} alt="Signal Connect Africa community gathering" /></div>
-          <div className="about-copy">
-            <h2>Potential is everywhere.<br />Opportunity is not.</h2>
-            <p>Signal Connect Africa is an educational platform dedicated to connecting people, sparking conversations, and driving real change across Africa. We bring together individuals, communities, and organizations, giving them the tools, knowledge, and networks to make a difference.</p>
-            <p>We work with communities, schools, partner organisations, and institutions to bridge the gap between those who have access to quality education and those who do not. Through learning programmes, skills development, community outreach, and strategic partnerships, we address the barriers that prevent people from reaching their full potential.</p>
-            <a className="text-link" href="#story">Read more about our story <ArrowRight /></a>
+      <section id="about" className="about-page section-pad">
+        <div className="about-intro">
+          <p>About Us</p>
+          <h2>Signal Connect Africa:<br />Empowering Innovators &amp;<br />Creators</h2>
+        </div>
+        <div className="about-card-grid">
+          <article className="about-card about-card-tall"><h3>OUR MISSION</h3><p>To connect, educate, and elevate Africa’s digital and tech creators by providing the tools, knowledge, and platforms they need to thrive, while driving creative innovation, brand partnerships, and professional growth in the continent’s tech space.</p></article>
+          <article className="about-card about-card-tall"><h3>OUR VISION</h3><p>To cultivate a digital and tech empowered Africa, where individuals, creators, businesses, and brands seamlessly collaborate to drive global narratives, economic inclusion, and cultural influence, positioning African digital and tech talent at the forefront of the global creative economy.</p></article>
+          <div className="about-card-stack">
+            <article className="about-card"><h3>EMCON2025</h3><p>Bridging Africa's digital gap! We're arming youth and communities with essential tech skills to thrive in the digital age.</p></article>
+            <article className="about-card"><h3>SIGNAL DESK</h3><p>Signal Desk is your all-in-one digital command center, streamlining your professional life. It is a powerful, intuitive platform designed to simplify and supercharge your professional life.</p></article>
           </div>
+        </div>
+        <div id="story" className="our-story">
+          <p className="about-label">About Us</p><h2>Our Story</h2>
+          <div className="story-panel"><span aria-hidden="true">“</span><div>
+            <p>Signal Connect Africa was created because we saw something we could not ignore. In communities across the continent, there were people with real ability, real drive, and real potential, being held back by one thing: a lack of access. Not a lack of talent. Not a lack of ambition. Just access.</p>
+            <p>We saw students who wanted to learn but had nothing to learn with. We saw adults who had quietly accepted that their chance at education had passed. We saw families making impossible choices. And we felt a responsibility to do something about it.</p>
+            <p>What began as a conversation between people who cared deeply about this problem grew into something far greater. Signal Connect Africa is now an educational organisation working across underserved communities to bridge the gap between where people are and where they deserve to be. Through learning programmes, community outreach, scholarships, skills development, and strategic partnerships, we work every day to ensure that more people have access to the education and support they need to build better lives.</p>
+            <p>This work is not about us. It never has been. It is about the people in the communities we serve, the ones who have been overlooked for too long, and the ones who simply need someone to show up for them.</p>
+            <p>Our mission is to educate, elevate, and empower. Our vision is a world where access to knowledge and opportunity is not determined by circumstance, but is a foundation that every person, regardless of where they come from, can build on.</p>
+          </div></div>
         </div>
       </section>
 
-      <section id="story" className="chronicles section-pad">
+      <section className="chronicles section-pad">
         <div className="section-kicker light-kicker"><span>02</span> Creator chronicles</div>
         <div className="story-grid">
           <article className="story-feature"><img src={victoria} alt="Victoria in conversation" /><div><time>26—10—2024</time><h3>Victoria’s Story</h3><p>Victoria had the desire to learn but not the means. We sponsored her through school and made sure she had what she needed to keep going.</p><p>Today she holds a BSc in Finance, multiple financial certifications, and is heading into her Master’s in Financial Management.</p></div></article>
@@ -137,24 +146,41 @@ function Index() {
 
       <section className="photo-strip"><img src={community} alt="Community volunteers" /><img src={volunteers} alt="Friends and volunteers together" /><img src={students} alt="Children learning together" /><img src={digitalLearning} alt="Students using a laptop" /></section>
 
-      <section id="faq" className="faq section-pad">
-        <div className="faq-title"><div className="section-kicker"><span>06</span> Got questions?</div><h2>FAQ</h2></div>
-        <div className="faq-list">
+      <section id="faq" className="faq-page section-pad">
+        <header className="faq-heading"><p>FAQ</p><h2>Got Questions?</h2><span>If you have any more questions, please message <a href="mailto:signalconnectafricaofficial@gmail.com">signalconnectafricaofficial@gmail.com</a>. Our team will respond promptly to you.</span></header>
+        <div className="faq-page-list">
           {[
-            ["What is Signal Connect Africa?", "Signal Connect Africa is an educational organisation dedicated to ensuring that individuals in underserved communities across Africa have access to the knowledge, resources, and opportunities they need to grow."],
-            ["Tell me about EMCON2026.", "EMCON 2026 is our flagship education support programme. We go into communities that are hardest to reach and provide scholarships and essential learning materials based on each learner’s needs. Our goal is to reach 2,500 learners across 5 countries."],
-            ["What’s Signal Desk?", "Signal Desk is an all-in-one digital command center for managing projects, collaborating with teams, tracking tasks, and holding virtual meetings — a space where ideas turn into action."],
-            ["How can I get involved?", "Support our programmes through donations, volunteer your skills, partner with us as an organisation, or follow our work and share it with people who care. Every form of involvement makes a difference."],
-          ].map(([q,a], i) => <article className={openFaq === i ? "faq-open" : ""} key={q}><button onClick={() => setOpenFaq(openFaq === i ? -1 : i)}><span>0{i+1}</span><h3>{q}</h3><b>{openFaq === i ? "−" : "+"}</b></button><div className="faq-answer"><p>{a}</p>{i > 0 && <a href={i === 3 ? connectUrl : "mailto:hello@signalconnectafrica.com"}>Learn more <ArrowRight /></a>}</div></article>)}
+            ["What is Signal Connect Africa?", "Signal Connect Africa is an educational organisation dedicated to ensuring that individuals in underserved communities across Africa have access to the knowledge, resources, and opportunities they need to grow. We work with communities, schools, partner organisations, and institutions to bridge the gap between those who have access to quality education and those who do not. Through learning programmes, skills development, community outreach, and strategic partnerships, we address the barriers that prevent people from reaching their full potential."],
+            ["Tell me about EMCON2026.", "EMCON 2026 is our flagship education support programme dedicated to closing the learning and access gap in underserved communities. We go directly into the communities that are hardest to reach, identify individuals who lack the basic means to continue their education, and provide them with scholarships and essential learning materials based on their specific needs. Our goal is to reach 2,500 learners across 5 countries and ensure that no one is left behind simply because of where they were born or what surrounds them."],
+            ["What’s Signal Desk?", "Signal Desk is your all-in-one digital command center, streamlining your professional life. It is a powerful, intuitive platform designed to simplify and supercharge your professional life. It helps you whether you’re managing projects, collaborating with teams, tracking tasks, or holding virtual meetings. It’s a space where ideas turn into action, and where worldwide innovators can work smarter, faster, and more connected than ever before."],
+            ["How can I get involved?", "You can support our programmes through donations, volunteer your skills, partner with us as an organisation, or simply follow our work and share it with people who care. Every form of involvement makes a difference."],
+            ["Who can benefit from your programs?", "Anyone in an underserved community who lacks access to quality education, learning materials, or skills development opportunities. Whether you are a student struggling to stay in school, an adult learner who never got the chance to complete your education, or a community leader looking for resources to support those around you, our programmes are designed to meet people where they are and respond to what they actually need."],
+            ["Do you only work in certain parts of Africa?", "Not at all. While some of our programmes begin in specific regions, our goal is to reach underserved communities across the entire continent. We believe that access to education and learning support should never be determined by where a person lives."],
+            ["Are your services free?", "Yes, all of our community programmes and educational support initiatives are currently free to beneficiaries. If we ever introduce a fee-based offering, it will be heavily subsidised or sponsor-funded to ensure that cost is never a barrier to access."],
+            ["How do you decide what programs to create?", "We listen. We speak directly with communities, ask about their challenges, and identify where we can make the most meaningful difference. Our programmes are not built on assumptions. They are built on what people actually tell us they need."],
+            ["Can I partner or volunteer with you?", "Absolutely. We welcome partnerships, collaborations, and volunteers who share our commitment to educational access and community development. Whether you bring skills, resources, or simply the desire to help, there is a place for you in this work."],
+          ].map(([q,a], i) => <article key={q}><span>{String(i + 1).padStart(2, "0")}</span><div><h3>{q}</h3><p>{a}</p>{i === 1 && <a href="mailto:signalconnectafricaofficial@gmail.com">You can request more info here.</a>}{i === 2 && <><a href="mailto:signalconnectafricaofficial@gmail.com">Need more details? Request them here.</a><a href="https://screenapp.io/app/#/shared/QRpeo4tvGE">Watch explainer Video</a></>}{i === 3 && <a href={connectUrl}>Start here.</a>}</div></article>)}
+        </div>
+      </section>
+
+      <section id="contact" className="contact-page">
+        <div className="contact-hero"><img src={children} alt="Children in an African community" /><div><h2>We would love<br />to hear from you</h2><p>Got a question, idea, or partnership proposal, or just want to say hello? We’re all ears.</p></div></div>
+        <div className="contact-form">
+          <form action={connectUrl} method="get" target="_blank">
+            <label>Full Name of Individual or Business *<input name="name" required autoComplete="name" /></label>
+            <label>Email *<input name="email" type="email" required autoComplete="email" /></label>
+            <label>What would you like to discuss? *<textarea name="message" rows={6} required /></label>
+            <button type="submit">Send message <ArrowRight size={18} /></button>
+          </form>
         </div>
       </section>
 
       <section className="follow">
-        <img src={lagos} alt="Lagos city skyline" /><div><Brand light /><h2>Opportunity doesn’t wait.<br />Neither should you.</h2><p>Follow us and be the first to hear about programs, events, and success stories from across the continent.</p><a href="https://www.linkedin.com/company/signal-connect-africa" aria-label="Follow Signal Connect Africa on LinkedIn"><Linkedin /></a></div>
+        <img src={lagos} alt="Lagos city skyline" /><div><Brand light /><h2>Opportunity doesn’t wait.<br />Neither should you.</h2><p>Follow us and be the first to hear about programs, events, and success stories from across the continent.</p><div className="social-links"><a href="mailto:signalconnectafricaofficial@gmail.com" aria-label="Email Signal Connect Africa"><Mail /></a><a href="https://www.instagram.com/signalconnect_africa?igsh=Mzhtamtpamdrbmhp" aria-label="Follow Signal Connect Africa on Instagram"><Instagram /></a><a href="https://www.tiktok.com/@signalconnectafrica?_t=ZM-8wMIab3Cwo3&_r=1" aria-label="Follow Signal Connect Africa on TikTok"><Music2 /></a><a href="https://www.linkedin.com/company/signal-connect-africa/" aria-label="Follow Signal Connect Africa on LinkedIn"><Linkedin /></a></div></div>
       </section>
 
       <footer>
-        <img src={digitalNetwork} alt="Abstract connected digital network" /><div className="footer-inner"><Brand light /><p>Connecting Africa’s potential<br />with opportunity.</p><div className="footer-links"><a href="#about">About</a><a href="#work">Our work</a><a href="#faq">FAQ</a><a href="mailto:hello@signalconnectafrica.com">Email us</a></div><small>© 2026 Signal Connect Africa. All rights reserved.</small></div>
+        <img src={digitalNetwork} alt="Abstract connected digital network" /><div className="footer-inner"><Brand light /><p>Connecting Africa’s potential<br />with opportunity.</p><div className="footer-links"><a href="#top">Home</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a href="mailto:signalconnectafricaofficial@gmail.com">Email us</a></div><small>© 2026 Signal Connect Africa. All rights reserved.</small></div>
       </footer>
     </main>
   );
