@@ -9,4 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the single-page Signal Connect Africa experience in `src/routes/index.tsx`, with Home, About, FAQs, and Contact as anchored page-length sections; this preserves the source Canva site's four-part editorial flow while providing usable website navigation.
+- Keep Home, About, FAQs, and Contact as distinct TanStack routes (`/`, `/about`, `/faqs`, `/contact`) with shared navigation and page-specific content; this matches the intended multi-page experience and prevents content from leaking onto Home.
