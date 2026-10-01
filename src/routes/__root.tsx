@@ -77,14 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Signal Connect Africa" },
+      { name: "description", content: "Connecting Africa’s potential with education, access, and opportunity." },
+      { name: "author", content: "Signal Connect Africa" },
+      { property: "og:title", content: "Signal Connect Africa" },
+      { property: "og:description", content: "Connecting Africa’s potential with education, access, and opportunity." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
