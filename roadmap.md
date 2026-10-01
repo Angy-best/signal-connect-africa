@@ -1,0 +1,2 @@
+- [ ] Restore Home-only content and create dedicated About, FAQs, and Contact pages.
+- [ ] Update shared navigation/footer and page-specific metadata; verify each route and mobile layout.
