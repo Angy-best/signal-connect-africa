@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import hero from "@/assets/signal/hero.jpg";
@@ -36,11 +36,6 @@ function HomePage() {
       </section>
       <section className="manifesto" aria-label="Our belief">
         <p>Education</p><p>empowers</p><p>every life.</p>
-      </section>
-      <section className="home-next">
-        <p className="eyebrow">Signal Connect Africa</p>
-        <h2>Potential is everywhere.<br />Opportunity should be too.</h2>
-        <Link className="text-link" to="/about">Get to know us <ArrowRight /></Link>
       </section>
       <SiteFooter />
     </main>

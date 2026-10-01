@@ -121,9 +121,6 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
 .footer-inner > p { margin: 0; font-family: "Playfair Display", serif; font-size: clamp(2.7rem, 5vw, 5rem); line-height: 1; text-align: right; }
 .footer-links { grid-column: 1 / -1; display: flex; gap: 2rem; border-top: 1px solid color-mix(in oklab, var(--primary-foreground) 25%, transparent); padding-top: 2rem; text-transform: uppercase; font-size: .7rem; }
 .footer-inner small { grid-column: 1 / -1; opacity: .55; }
-.home-next { min-height: 32rem; padding: 7rem max(7vw, 2rem); background: var(--paper); }
-.home-next .eyebrow { color: var(--electric); }
-.home-next h2 { margin: 1.5rem 0 0; font-size: clamp(3rem, 6vw, 6rem); line-height: 1.02; }
 .footer-socials { grid-column: 1 / -1; display: flex; gap: 1rem; }
 .footer-socials a { display: grid; width: 2.8rem; height: 2.8rem; place-items: center; border: 1px solid color-mix(in oklab, var(--primary-foreground) 45%, transparent); }
 .footer-socials svg { width: 1.1rem; height: 1.1rem; }
@@ -257,8 +254,6 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
   .contact-form { min-height: 0; padding: 1rem; }
   .contact-form form { padding: 1.5rem 1.2rem; }
   .social-links { flex-wrap: wrap; }
-  .home-next { min-height: 27rem; padding: 5rem 1.3rem; }
-  .home-next h2 { font-size: 3rem; }
   .site-header-page { height: 6.5rem; }
   .footer-inner { row-gap: 2rem; }
   .footer-links { grid-column: 1; gap: 1.2rem; }
