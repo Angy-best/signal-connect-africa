@@ -2,6 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import hero from "@/assets/signal/hero.jpg";
+import idea from "@/assets/signal/idea.jpg";
+import learning from "@/assets/signal/learning.jpg";
+import conference from "@/assets/signal/conference.jpg";
+import community from "@/assets/signal/community.jpg";
+import volunteers from "@/assets/signal/volunteers.jpg";
+import students from "@/assets/signal/students.jpg";
+import digitalLearning from "@/assets/signal/digital-learning.jpg";
 import { SiteFooter, SiteHeader } from "@/components/signal-site";
 
 const connectUrl = "https://signalconnectafrica.fillout.com/t/cPrfJq3RAqus";
@@ -37,6 +44,40 @@ function HomePage() {
       <section className="manifesto" aria-label="Our belief">
         <p>Education</p><p>empowers</p><p>every life.</p>
       </section>
+      <section className="work section-pad">
+        <div className="section-kicker"><span>01</span> What we do</div>
+        <div className="work-heading"><h2>Learning that reaches<br />where it matters.</h2><p>We pair practical education with direct support, meeting people where they are and walking beside them as they grow.</p></div>
+        <div className="services">
+          {[
+            ["01", "Education and Training", "We design and deliver practical learning programmes and skills development initiatives that equip individuals in underserved communities with the knowledge they need to grow and build sustainable futures."],
+            ["02", "Learning Support", "We connect learners in need with the financial assistance and educational materials that allow them to access, remain in, and benefit from quality education."],
+            ["03", "Community Outreach", "We go directly into underserved communities to identify, support, and walk alongside the individuals who need us most, ensuring that no one is left behind simply because they are hard to reach."],
+          ].map(([number, title, copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}
+        </div>
+      </section>
+      <section className="values">
+        <div className="values-image"><img src={idea} alt="Illuminated light bulb" /></div>
+        <div className="values-list">
+          {[["Empowerment", "We provide underserved communities with education and resources to grow."], ["Community", "Building networks of learners and organisations closing the education gap."], ["Impact", "Delivering programmes that create real change in people’s lives."], ["Access", "Ensuring quality education reaches everyone, regardless of circumstance."]].map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}
+        </div>
+      </section>
+      <section className="impact section-pad">
+        <div className="impact-photo"><img src={learning} alt="A collaborative digital learning session" /><span>Our impact</span></div>
+        <div className="impact-copy"><div className="section-kicker"><span>02</span> Transforming African educational ecosystems</div><h2>Change begins<br />with access.</h2><p>We create the connection between people with potential and the knowledge, support, and community that turns possibility into lasting progress.</p><a className="text-link" href={connectUrl}>Connect with us <ArrowRight /></a></div>
+      </section>
+      <section className="goals">
+        <img src={conference} alt="A packed African technology conference" />
+        <div className="goals-overlay section-pad"><div className="section-kicker light-kicker"><span>03</span> Our goals</div><h2>Connect.<br />Grow. Teach.<br />Empower.</h2></div>
+      </section>
+      <section className="goal-list section-pad">
+        {[
+          ["Connect", "To bring people together by linking learners, communities, and organisations to the education, resources, and opportunities they deserve."],
+          ["Grow", "To nurture potential in underserved communities through practical knowledge, skills development, and consistent learning support."],
+          ["Teach", "To deliver accessible, relevant, and practical education to those who have been historically left without it."],
+          ["Empower", "To provide individuals with the tools, resources, and support they need to build knowledge, confidence, and better futures."],
+        ].map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p><a href={connectUrl}>Start now <ArrowRight /></a></article>)}
+      </section>
+      <section className="photo-strip" aria-label="Learning and community"><img src={community} alt="Community volunteers" /><img src={volunteers} alt="Friends and volunteers together" /><img src={students} alt="Children learning together" /><img src={digitalLearning} alt="Students using a laptop" /></section>
       <SiteFooter />
     </main>
   );
