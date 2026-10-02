@@ -13,6 +13,8 @@ import community from "@/assets/signal/community.jpg";
 import volunteers from "@/assets/signal/volunteers.jpg";
 import students from "@/assets/signal/students.jpg";
 import digitalLearning from "@/assets/signal/digital-learning.jpg";
+import lagos from "@/assets/signal/lagos.jpg";
+import { Instagram, Linkedin, Mail, Music2 } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/signal-site";
 
 const connectUrl = "https://signalconnectafrica.fillout.com/t/cPrfJq3RAqus";
@@ -94,6 +96,20 @@ function HomePage() {
         ].map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p><a href={connectUrl}>Start now <ArrowRight /></a></article>)}
       </section>
       <section className="photo-strip" aria-label="Learning and community"><img src={community} alt="Community volunteers" /><img src={volunteers} alt="Friends and volunteers together" /><img src={students} alt="Children learning together" /><img src={digitalLearning} alt="Students using a laptop" /></section>
+      <section className="follow">
+        <img src={lagos} alt="Lagos city skyline" />
+        <div>
+          <p className="eyebrow">Stay connected</p>
+          <h2>Opportunity doesn’t wait.<br />Neither should you.</h2>
+          <p>Follow us and be the first to hear about programs, events, and success stories from across the continent.</p>
+          <div className="social-links">
+            <a href="mailto:signalconnectafricaofficial@gmail.com" aria-label="Email Signal Connect Africa"><Mail /></a>
+            <a href="https://www.instagram.com/signalconnect_africa?igsh=Mzhtamtpamdrbmhp" aria-label="Follow Signal Connect Africa on Instagram"><Instagram /></a>
+            <a href="https://www.tiktok.com/@signalconnectafrica?_t=ZM-8wMIab3Cwo3&_r=1" aria-label="Follow Signal Connect Africa on TikTok"><Music2 /></a>
+            <a href="https://www.linkedin.com/company/signal-connect-africa/" aria-label="Follow Signal Connect Africa on LinkedIn"><Linkedin /></a>
+          </div>
+        </div>
+      </section>
       <SiteFooter />
     </main>
   );
