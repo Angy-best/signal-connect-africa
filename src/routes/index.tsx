@@ -2,6 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import hero from "@/assets/signal/hero.jpg";
+import victoria from "@/assets/signal/victoria.jpg";
+import children from "@/assets/signal/children.jpg";
+import signalDesk from "@/assets/signal/signal-desk.jpg";
+import emconStage from "@/assets/signal/emcon-stage.jpg";
 import idea from "@/assets/signal/idea.jpg";
 import learning from "@/assets/signal/learning.jpg";
 import conference from "@/assets/signal/conference.jpg";
@@ -44,8 +48,20 @@ function HomePage() {
       <section className="manifesto" aria-label="Our belief">
         <p>Education</p><p>empowers</p><p>every life.</p>
       </section>
+      <section className="chronicles section-pad">
+        <div className="section-kicker light-kicker"><span>01</span> Creator chronicles</div>
+        <div className="story-grid">
+          <article className="story-feature"><img src={victoria} alt="Victoria in conversation" /><div><time>26—10—2024</time><h3>Victoria’s Story</h3><p>Victoria had the desire to learn but not the means. We sponsored her through school and made sure she had what she needed to keep going.</p><p>Today she holds a BSc in Finance, multiple financial certifications, and is heading into her Master’s in Financial Management.</p></div></article>
+          <article className="story-card"><img src={children} alt="Children in an African community" /><time>03—2026 / 07—2026</time><h3>EMCON2026</h3><p>An empowerment and training initiative equipping youth and underserved communities with essential skills for the future.</p></article>
+          <article className="story-card"><img src={signalDesk} alt="Signal Desk welcome screen" /><time>05—02—2025</time><h3>Signal Desk</h3><p>A comprehensive digital workspace designed to centralize essential tools for modern professionals in one seamless platform.</p></article>
+        </div>
+      </section>
+      <section className="insight-banner">
+        <img src={emconStage} alt="Empowering creators conference stage" />
+        <div><p>Insights</p><h2>Fueling your<br />ambition.</h2><a href={connectUrl}>Join us <ArrowRight /></a></div>
+      </section>
       <section className="work section-pad">
-        <div className="section-kicker"><span>01</span> What we do</div>
+        <div className="section-kicker"><span>02</span> What we do</div>
         <div className="work-heading"><h2>Learning that reaches<br />where it matters.</h2><p>We pair practical education with direct support, meeting people where they are and walking beside them as they grow.</p></div>
         <div className="services">
           {[
@@ -63,11 +79,11 @@ function HomePage() {
       </section>
       <section className="impact section-pad">
         <div className="impact-photo"><img src={learning} alt="A collaborative digital learning session" /><span>Our impact</span></div>
-        <div className="impact-copy"><div className="section-kicker"><span>02</span> Transforming African educational ecosystems</div><h2>Change begins<br />with access.</h2><p>We create the connection between people with potential and the knowledge, support, and community that turns possibility into lasting progress.</p><a className="text-link" href={connectUrl}>Connect with us <ArrowRight /></a></div>
+        <div className="impact-copy"><div className="section-kicker"><span>03</span> Transforming African educational ecosystems</div><h2>Change begins<br />with access.</h2><p>We create the connection between people with potential and the knowledge, support, and community that turns possibility into lasting progress.</p><a className="text-link" href={connectUrl}>Connect with us <ArrowRight /></a></div>
       </section>
       <section className="goals">
         <img src={conference} alt="A packed African technology conference" />
-        <div className="goals-overlay section-pad"><div className="section-kicker light-kicker"><span>03</span> Our goals</div><h2>Connect.<br />Grow. Teach.<br />Empower.</h2></div>
+        <div className="goals-overlay section-pad"><div className="section-kicker light-kicker"><span>04</span> Our goals</div><h2>Connect.<br />Grow. Teach.<br />Empower.</h2></div>
       </section>
       <section className="goal-list section-pad">
         {[
