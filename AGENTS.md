@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep Home, About, FAQs, and Contact as distinct TanStack routes (`/`, `/about`, `/faqs`, `/contact`) with shared navigation and page-specific content; this matches the intended multi-page experience and prevents content from leaking onto Home.
+- Put AI Gateway calls behind client-safe `*.functions.ts` wrappers and server-only `*.server.ts` helpers so credentials and prompts never enter browser code.
