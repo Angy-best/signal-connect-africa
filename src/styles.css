@@ -166,10 +166,6 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
 .contact-form textarea { resize: vertical; }
 .contact-form input:focus, .contact-form textarea:focus { border-color: var(--cobalt); }
 .contact-form button { display: inline-flex; align-items: center; gap: .7rem; border: 0; padding: 1rem 1.4rem; background: var(--cobalt); color: var(--primary-foreground); font: inherit; font-weight: 700; cursor: pointer; }
-.social-links { display: flex; gap: .8rem; margin-top: 1.5rem; }
-.follow .social-links a { display: grid; width: 3.25rem; height: 3.25rem; place-items: center; border: 1px solid color-mix(in oklab, var(--primary-foreground) 50%, transparent); transition: background .2s ease, color .2s ease; }
-.follow .social-links a:hover { background: var(--primary-foreground); color: var(--cobalt); }
-.social-links svg { width: 1.2rem; height: 1.2rem; }
 
 @media (max-width: 800px) {
   .section-pad { padding: 5rem 1.3rem; }
@@ -187,7 +183,7 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
   .hero h1 br { display: block; }
   .hero-copy { max-width: 20rem; font-size: 1.1rem; line-height: 1.45; }
   .scroll-cue { display: none; }
-  .manifesto { min-height: 25rem; padding: 4rem 1.2rem; font-size: 20vw; line-height: .86; }
+  .manifesto { min-height: 25rem; padding: 4rem 1.2rem; font-size: 3rem; line-height: .95; }
   .manifesto p:nth-child(2) { margin-left: 5%; }
   .about-grid, .story-grid, .work-heading, .values, .impact, .faq { grid-template-columns: 1fr; }
   .about-images { min-height: 28rem; }
@@ -213,7 +209,7 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
   .impact { gap: 4rem; }
   .impact-photo img { height: 28rem; }
   .goals { min-height: 40rem; }
-  .goals h2 { margin-top: 7rem; font-size: 20vw; }
+  .goals h2 { margin-top: 7rem; font-size: 3.1rem; line-height: .95; }
   .goal-list { grid-template-columns: 1fr; padding-left: 0; padding-right: 0; }
   .goal-list article { min-height: 22rem; padding: 2rem 1.3rem; border-left: 0; border-top: 1px solid color-mix(in oklab, var(--primary-foreground) 22%, transparent); }
   .goal-list h3 { margin-top: 2.5rem; }
@@ -253,7 +249,6 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
   .contact-hero p { font-size: .95rem; line-height: 1.55; }
   .contact-form { min-height: 0; padding: 1rem; }
   .contact-form form { padding: 1.5rem 1.2rem; }
-  .social-links { flex-wrap: wrap; }
   .site-header-page { height: 6.5rem; }
   .footer-inner { row-gap: 2rem; }
   .footer-links { grid-column: 1; gap: 1.2rem; }
