@@ -1,3 +1,4 @@
 - [x] Restore Home-only content and create dedicated About, FAQs, and Contact pages.
 - [x] Update shared navigation/footer and page-specific metadata; verify each route and mobile layout.
 - [x] Fit Home headings on phones, replace marked photos with clean alternatives, and keep social icons in the footer only.
+- [ ] Add a dedicated Donate page with copyable bank and wallet details, plus AI-powered programme recommendations.
