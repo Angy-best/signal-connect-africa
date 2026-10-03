@@ -28,6 +28,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         <Link to="/about" onClick={closeMenu}>About</Link>
         <Link to="/faqs" onClick={closeMenu}>FAQs</Link>
         <Link to="/contact" onClick={closeMenu}>Contact</Link>
+        <Link to="/donate" onClick={closeMenu}>Donate</Link>
         <a className="nav-cta" href={connectUrl}>Connect <ArrowRight size={16} /></a>
       </nav>
       <button
@@ -54,6 +55,7 @@ export function SiteFooter() {
           <Link to="/about">About</Link>
           <Link to="/faqs">FAQs</Link>
           <Link to="/contact">Contact</Link>
+          <Link to="/donate">Donate</Link>
           <a href="mailto:signalconnectafricaofficial@gmail.com">Email us</a>
         </nav>
         <div className="footer-socials" aria-label="Social media">

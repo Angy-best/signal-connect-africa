@@ -126,6 +126,50 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
 .footer-socials svg { width: 1.1rem; height: 1.1rem; }
 .inner-page { min-height: 100vh; }
 
+.donate-intro { background: var(--yellow); color: var(--ink); padding: 6rem max(7vw, 2rem) 7rem; }
+.donate-intro-inner { max-width: 76rem; margin: 0 auto; }
+.donate-kicker { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.3rem; color: var(--electric); font-size: .78rem; font-weight: 700; text-transform: uppercase; }
+.donate-intro h1 { max-width: 68rem; margin: 0 0 2rem; font-family: "Playfair Display", serif; font-size: clamp(3rem, 6vw, 6.7rem); font-weight: 500; line-height: .98; }
+.donate-intro-copy, .donate-closing { font-size: 1.12rem; line-height: 1.6; }
+.donate-impact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; max-width: 62rem; padding: 0; margin: 0 0 1.5rem; list-style: none; }
+.donate-impact-list li { position: relative; padding: 1rem 0 1rem 1.8rem; border-top: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); font-size: 1rem; line-height: 1.5; }
+.donate-impact-list li::before { position: absolute; left: .15rem; color: var(--electric); content: "•"; }
+.donate-closing { max-width: 44rem; margin: 2rem 0; font-weight: 600; }
+.donate-primary-button { min-width: 13rem; min-height: 4rem; border-radius: 0; background: var(--cobalt); color: var(--primary-foreground); font-size: 1rem; }
+.donate-primary-button:hover { background: var(--electric); }
+.donation-details { background: var(--paper); }
+.donation-section-heading { max-width: 48rem; margin-bottom: 3.5rem; }
+.donation-section-heading h2, .recommendation-copy h2 { margin: 0; font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1.02; }
+.donation-section-heading > p:last-child { margin-top: 1rem; color: var(--muted-foreground); line-height: 1.6; }
+.donation-account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.donation-account, .donation-wallets { min-width: 0; padding: 2rem; border: 1px solid var(--border); background: var(--background); }
+.donation-account h3, .donation-wallets h3 { margin: 0 0 1.5rem; font-family: "Playfair Display", serif; font-size: 1.8rem; font-weight: 500; }
+.donation-account dl, .donation-wallets dl { margin: 0; }
+.donation-detail-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .45rem 1rem; padding: 1rem 0; border-top: 1px solid var(--border); }
+.donation-detail-row dt { color: var(--muted-foreground); font-size: .78rem; }
+.donation-detail-row dd { min-width: 0; margin: 0; overflow-wrap: anywhere; font-size: .98rem; font-weight: 600; }
+.copy-detail-button { grid-column: 2; grid-row: 1 / span 2; width: 2.7rem; height: 2.7rem; border-radius: 0; }
+.donation-wallets { margin-top: 1.5rem; background: var(--yellow); }
+.copy-feedback { min-height: 1.5rem; margin: .8rem 0 0; color: var(--muted-foreground); font-size: .85rem; }
+.recommendation-section { background: var(--cobalt); color: var(--primary-foreground); }
+.recommendation-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 7vw; max-width: 76rem; margin: 0 auto; align-items: start; }
+.recommendation-copy .donate-kicker { color: var(--yellow); }
+.recommendation-copy h2 { max-width: 36rem; }
+.recommendation-copy > p:last-child { max-width: 32rem; margin-top: 1.5rem; line-height: 1.7; opacity: .8; }
+.recommendation-form { padding: 2rem; background: var(--paper); color: var(--ink); }
+.recommendation-form label { display: block; margin-bottom: 1rem; font-weight: 700; }
+.recommendation-form textarea { width: 100%; min-height: 9rem; padding: 1rem; border: 1px solid var(--border); border-radius: 0; background: var(--background); color: var(--foreground); font: inherit; line-height: 1.5; resize: vertical; }
+.recommendation-form textarea:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+.recommendation-form-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; }
+.recommendation-form-footer > span { max-width: 19rem; color: var(--muted-foreground); font-size: .78rem; line-height: 1.5; }
+.recommendation-form-footer .rounded-md { border-radius: 0; }
+.recommendation-spinner { animation: donation-spin 1s linear infinite; }
+@keyframes donation-spin { to { transform: rotate(360deg); } }
+.recommendation-result { margin-top: 1.5rem; padding: 1.25rem; border-left: .25rem solid var(--electric); background: var(--background); }
+.recommendation-result h3 { margin: 0 0 .75rem; font-family: "Playfair Display", serif; font-size: 1.35rem; }
+.recommendation-result p { margin: 0; line-height: 1.7; white-space: pre-wrap; }
+.recommendation-error { margin: 1rem 0 0; color: oklch(0.45 0.18 25); line-height: 1.55; }
+
 .about-page { background: var(--cobalt); color: var(--primary-foreground); }
 .about-intro { max-width: 74rem; margin: 0 auto 5rem; }
 .about-intro > p, .about-label, .faq-heading > p { margin: 0 0 1rem; font-size: .8rem; opacity: .65; }
@@ -253,6 +297,16 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
   .footer-inner { row-gap: 2rem; }
   .footer-links { grid-column: 1; gap: 1.2rem; }
   .footer-socials { grid-column: 1; }
+  .donate-intro { padding: 4rem 1.3rem; }
+  .donate-intro h1 { font-size: clamp(2.65rem, 11vw, 4rem); overflow-wrap: anywhere; }
+  .donate-impact-list { grid-template-columns: minmax(0, 1fr); }
+  .donation-account-grid, .recommendation-layout { grid-template-columns: minmax(0, 1fr); }
+  .donation-account, .donation-wallets, .recommendation-form { padding: 1.3rem; }
+  .donation-section-heading { margin-bottom: 2rem; }
+  .donation-detail-row { gap: .45rem .65rem; }
+  .donation-detail-row dd { font-size: .9rem; }
+  .recommendation-layout { gap: 2rem; }
+  .recommendation-form-footer { align-items: flex-start; flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .faq-answer { transition: none; } }
