@@ -1,15 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Check, Copy, HeartHandshake, LoaderCircle, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { SiteFooter, SiteHeader } from "@/components/signal-site";
-import { getDonationRecommendation } from "@/lib/donation-recommendations.functions";
 
 const donationUrl = "https://flutterwave.com/donate/inuxzvifpsy9";
 
-const bankDetails = [
+const bankDetails: { title: string; entries: Array<[string, string]> }[] = [
   {
     title: "NGN account details",
     entries: [
@@ -31,7 +29,7 @@ const bankDetails = [
   },
 ];
 
-const wallets = [
+const wallets: Array<[string, string]> = [
   ["USDT wallet address (TRC20)", "TAg9YoWFb4yf6srN5v4uCSc9eGHU1qs9fy"],
   ["BTC wallet address", "19J3oWpgC48JfKUWNSRnhBqNrvTKDUE98B"],
 ];
@@ -51,7 +49,6 @@ export const Route = createFileRoute("/donate")({
 });
 
 function DonatePage() {
-  const requestRecommendation = useServerFn(getDonationRecommendation);
   const [needs, setNeeds] = useState("");
   const [recommendation, setRecommendation] = useState("");
   const [recommendationError, setRecommendationError] = useState("");
@@ -76,7 +73,12 @@ function DonatePage() {
     setRecommendation("");
     setRecommendationError("");
     try {
-      const result = await requestRecommendation({ data: { needs } });
+      const response = await fetch("/api/recommendations", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ needs: needs.trim() }),
+      });
+      const result = (await response.json()) as { text: string | null; error: string | null };
       if (result.error) {
         setRecommendationError(result.error);
       } else if (result.text) {
