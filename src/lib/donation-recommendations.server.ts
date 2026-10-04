@@ -11,10 +11,35 @@ const programmeContext = `Signal Connect Africa offerings:
 - Signal Desk: a digital workspace for professionals to manage projects, tasks, collaboration, and virtual meetings.
 - Ways to get involved: donate, volunteer skills, partner as an organisation, or ask about a programme.`;
 
-export async function recommendDonationNextSteps(request: Request, visitorNeeds: string) {
+type RecommendationResult = { text: string | null; error: string | null; status: number };
+
+function readUpstreamMessage(error: unknown): string | undefined {
+  if (error == null || typeof error !== "object" || !("responseBody" in error)) return undefined;
+  const body = error.responseBody;
+  if (typeof body !== "string") return undefined;
+  try {
+    const payload: unknown = JSON.parse(body);
+    if (payload != null && typeof payload === "object" && "message" in payload && typeof payload.message === "string") {
+      return payload.message.slice(0, 500);
+    }
+    if (payload != null && typeof payload === "object" && "error" in payload && payload.error != null && typeof payload.error === "object" && "message" in payload.error && typeof payload.error.message === "string") {
+      return payload.error.message.slice(0, 500);
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
+function readStatusCode(error: unknown): number | undefined {
+  if (error == null || typeof error !== "object" || !("statusCode" in error)) return undefined;
+  return typeof error.statusCode === "number" ? error.statusCode : undefined;
+}
+
+export async function recommendDonationNextSteps(request: Request, visitorNeeds: string): Promise<RecommendationResult> {
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) {
-    return { text: null, error: "Recommendations are temporarily unavailable because AI access is not configured." };
+    return { text: null, error: "Recommendations are temporarily unavailable because AI access is not configured.", status: 401 };
   }
 
   try {
@@ -31,22 +56,18 @@ export async function recommendDonationNextSteps(request: Request, visitorNeeds:
     );
     const text = (await call.result.text).trim();
     if (!text) {
-      return { text: null, error: "No recommendation came back. Please try again with a little more detail." };
+      return { text: null, error: "We couldn’t provide a recommendation for that request. Please contact signalconnectafricaofficial@gmail.com for help.", status: 422 };
     }
-    return { text, error: null };
+    return { text, error: null, status: 200 };
   } catch (error) {
     console.error("Signal Connect Africa recommendation request failed", error);
-    const message = error instanceof Error ? error.message : "";
-    const statusMatch = message.match(/\b(401|402|403|404|429|5\d\d)\b/);
-    if (statusMatch?.[1] === "401") {
-      return { text: null, error: "AI recommendations are unavailable because access is not configured correctly." };
-    }
-    if (statusMatch?.[1] === "402" || statusMatch?.[1] === "403") {
-      return { text: null, error: message.slice(0, 500) || "AI recommendations are temporarily paused. Please try again later." };
-    }
-    if (statusMatch?.[1] === "429") {
-      return { text: null, error: "Recommendations are busy right now. Please try again in a little while." };
-    }
-    return { text: null, error: "Recommendations could not be generated right now. Please try again later or contact signalconnectafricaofficial@gmail.com." };
+    const status = readStatusCode(error);
+    const upstreamMessage = readUpstreamMessage(error);
+    if (status === 401) return { text: null, error: "AI recommendations are unavailable because access is not configured correctly.", status };
+    if (status === 402 || status === 403) return { text: null, error: upstreamMessage ?? "AI recommendations are temporarily unavailable. Please try again later.", status };
+    if (status === 404) return { text: null, error: upstreamMessage ?? "The recommendation service is unavailable right now.", status };
+    if (status === 429) return { text: null, error: upstreamMessage ?? "Recommendations are busy right now. Please try again later.", status };
+    if (status && status >= 500) return { text: null, error: upstreamMessage ?? "Recommendations could not be generated right now. Please try again later.", status };
+    return { text: null, error: "Recommendations could not be generated right now. Please try again later or contact signalconnectafricaofficial@gmail.com.", status: 500 };
   }
 }
