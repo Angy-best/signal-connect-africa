@@ -50,10 +50,6 @@ export const Route = createFileRoute("/donate")({
 });
 
 function DonatePage() {
-  const [needs, setNeeds] = useState("");
-  const [recommendation, setRecommendation] = useState("");
-  const [recommendationError, setRecommendationError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const [copiedField, setCopiedField] = useState("");
   const [copyError, setCopyError] = useState("");
 
@@ -65,30 +61,6 @@ function DonatePage() {
     } catch {
       setCopiedField("");
       setCopyError(`Could not copy ${label}. Please select and copy it manually.`);
-    }
-  };
-
-  const submitNeeds = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsLoading(true);
-    setRecommendation("");
-    setRecommendationError("");
-    try {
-      const response = await fetch("/api/recommendations", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ needs: needs.trim() }),
-      });
-      const result = (await response.json()) as { text: string | null; error: string | null };
-      if (result.error) {
-        setRecommendationError(result.error);
-      } else if (result.text) {
-        setRecommendation(result.text);
-      }
-    } catch {
-      setRecommendationError("Recommendations could not be generated right now. Please try again later.");
-    } finally {
-      setIsLoading(false);
     }
   };
 
