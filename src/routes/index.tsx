@@ -14,6 +14,7 @@ import volunteers from "@/assets/signal/volunteers.jpg";
 import classroomDoor from "@/assets/signal/classroom-door.jpg";
 import communityEvent from "@/assets/signal/community-event.jpg";
 import lagos from "@/assets/signal/lagos.jpg";
+import { RecommendationSection } from "@/components/recommendation";
 import { SiteFooter, SiteHeader } from "@/components/signal-site";
 
 const connectUrl = "https://signalconnectafrica.fillout.com/t/cPrfJq3RAqus";
