@@ -197,19 +197,26 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
 .faq-page-list p { max-width: 58rem; margin: 0; font-size: 1rem; line-height: 1.65; opacity: .82; }
 .faq-page-list a { display: block; width: fit-content; max-width: 100%; margin-top: .9rem; text-decoration: underline; font-size: .9rem; overflow-wrap: anywhere; }
 .contact-page { background: var(--cobalt); }
-.contact-hero { position: relative; height: min(54rem, 78svh); min-height: 38rem; color: var(--primary-foreground); overflow: hidden; }
-.contact-hero > img { height: 100%; object-fit: cover; object-position: center 34%; filter: grayscale(1); }
-.contact-hero:after { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--ink) 35%, transparent); }
+.contact-hero { position: relative; height: min(56rem, 82svh); min-height: 40rem; color: var(--primary-foreground); overflow: hidden; }
+.contact-hero > img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; filter: grayscale(1); }
+.contact-hero:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklab, var(--ink) 55%, transparent), color-mix(in oklab, var(--cobalt) 62%, transparent)); }
 .contact-hero > div { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; padding: 2rem; text-align: center; }
-.contact-hero h1 { margin: 0; font-family: "DM Sans", sans-serif; font-size: clamp(3.6rem, 7vw, 8rem); line-height: .95; font-weight: 600; }
-.contact-hero p { max-width: 52rem; margin: 2rem auto 0; font-size: 1.15rem; }
-.contact-form { min-height: 50rem; padding: 3rem max(4vw, 1rem); background: var(--cobalt); }
-.contact-form form { width: 100%; max-width: 64rem; margin: 0 auto; padding: 3rem; background: var(--primary-foreground); color: var(--ink); }
-.contact-form label { display: grid; gap: .7rem; margin-bottom: 2rem; font-size: .85rem; font-weight: 700; }
-.contact-form input, .contact-form textarea { width: 100%; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 35%, transparent); border-radius: 0; padding: .8rem 0; background: transparent; color: var(--ink); font: inherit; outline: none; }
+.contact-hero .eyebrow { margin: 0 0 1.6rem; color: var(--yellow); letter-spacing: .32em; }
+.contact-hero h1 { margin: 0; font-family: "DM Sans", sans-serif; font-size: clamp(3.4rem, 7vw, 7.5rem); line-height: .95; font-weight: 600; }
+.contact-hero h1 em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; color: var(--yellow); }
+.contact-hero p { max-width: 44rem; margin: 2rem auto 0; font-size: 1.15rem; line-height: 1.65; opacity: .88; }
+.contact-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 7vw; align-items: start; max-width: 86rem; margin: 0 auto; color: var(--primary-foreground); }
+.contact-intro h2 { margin: 0; font-size: clamp(2.5rem, 4.5vw, 4.6rem); line-height: 1.02; }
+.contact-intro > p { max-width: 30rem; margin-top: 1.6rem; line-height: 1.75; opacity: .82; }
+.contact-mail { display: inline-flex; align-items: center; gap: .7rem; margin-top: 2.2rem; padding: .95rem 1.3rem; border: 1px solid color-mix(in oklab, var(--primary-foreground) 35%, transparent); color: var(--primary-foreground); font-size: .92rem; text-decoration: none; overflow-wrap: anywhere; transition: background .2s, color .2s; }
+.contact-mail:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.contact-form form { width: 100%; padding: 3rem; background: var(--paper); color: var(--ink); box-shadow: 0 2.5rem 5rem -2rem color-mix(in oklab, var(--ink) 55%, transparent); }
+.contact-form label { display: grid; gap: .7rem; margin-bottom: 2rem; font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.contact-form input, .contact-form textarea { width: 100%; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); border-radius: 0; padding: .8rem 0; background: transparent; color: var(--ink); font: inherit; font-size: 1.05rem; outline: none; transition: border-color .2s; }
 .contact-form textarea { resize: vertical; }
 .contact-form input:focus, .contact-form textarea:focus { border-color: var(--cobalt); }
-.contact-form button { display: inline-flex; align-items: center; gap: .7rem; border: 0; padding: 1rem 1.4rem; background: var(--cobalt); color: var(--primary-foreground); font: inherit; font-weight: 700; cursor: pointer; }
+.contact-form button { display: inline-flex; align-items: center; gap: .7rem; border: 0; padding: 1.1rem 1.8rem; background: var(--cobalt); color: var(--primary-foreground); font: inherit; font-weight: 700; cursor: pointer; transition: background .2s; }
+.contact-form button:hover { background: var(--electric); }
 
 @media (max-width: 800px) {
   .section-pad { padding: 5rem 1.3rem; }
@@ -287,6 +294,10 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
   .faq-page-list h2 { font-size: 1.2rem; overflow-wrap: anywhere; }
   .faq-page-list p { font-size: .92rem; overflow-wrap: anywhere; }
   .contact-hero { min-height: 34rem; height: 72svh; }
+  .contact-hero h1 { font-size: clamp(2.6rem, 11vw, 4rem); }
+  .contact-hero p { font-size: 1rem; }
+  .contact-body { grid-template-columns: 1fr; gap: 3.5rem; }
+  .contact-form form { padding: 1.8rem 1.3rem; }
   .contact-hero > img { object-position: 47% center; }
   .contact-hero > div { padding: 1.25rem; }
   .contact-hero h1 { font-size: clamp(2.8rem, 13.5vw, 4.2rem); overflow-wrap: anywhere; }
