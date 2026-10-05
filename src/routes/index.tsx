@@ -96,6 +96,7 @@ function HomePage() {
         ].map(([title, copy], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p><a href={connectUrl}>Start now <ArrowRight /></a></article>)}
       </section>
       <section className="photo-strip" aria-label="Learning and community"><img src={community} alt="Community volunteers" /><img src={volunteers} alt="Friends and volunteers together" /><img src={classroomDoor} alt="Children gathered by a classroom doorway" /><img src={communityEvent} alt="Community members attending an event" /></section>
+      <RecommendationSection />
       <section className="follow">
         <img src={lagos} alt="Lagos city skyline" />
         <div>
