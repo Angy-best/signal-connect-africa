@@ -205,7 +205,7 @@ footer > img { position: absolute; inset: 0; height: 100%; object-fit: cover; op
 .contact-hero h1 { margin: 0; font-family: "DM Sans", sans-serif; font-size: clamp(3.4rem, 7vw, 7.5rem); line-height: .95; font-weight: 600; }
 .contact-hero h1 em { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; color: var(--yellow); }
 .contact-hero p { max-width: 44rem; margin: 2rem auto 0; font-size: 1.15rem; line-height: 1.65; opacity: .88; }
-.contact-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 7vw; align-items: start; max-width: 86rem; margin: 0 auto; }
+.contact-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 7vw; align-items: start; max-width: 86rem; margin: 0 auto; color: var(--primary-foreground); }
 .contact-intro h2 { margin: 0; font-size: clamp(2.5rem, 4.5vw, 4.6rem); line-height: 1.02; }
 .contact-intro > p { max-width: 30rem; margin-top: 1.6rem; line-height: 1.75; opacity: .82; }
 .contact-mail { display: inline-flex; align-items: center; gap: .7rem; margin-top: 2.2rem; padding: .95rem 1.3rem; border: 1px solid color-mix(in oklab, var(--primary-foreground) 35%, transparent); color: var(--primary-foreground); font-size: .92rem; text-decoration: none; overflow-wrap: anywhere; transition: background .2s, color .2s; }
