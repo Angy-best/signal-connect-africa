@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy, HeartHandshake, LoaderCircle, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { Check, Copy, HeartHandshake } from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { RecommendationSection } from "@/components/recommendation";
 import { SiteFooter, SiteHeader } from "@/components/signal-site";
 
 const donationUrl = "https://flutterwave.com/donate/inuxzvifpsy9";
